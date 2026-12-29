@@ -151,6 +151,7 @@ class TestAccountService(TestCase):
             response.status_code,
             status.HTTP_404_NOT_FOUND
         )
+        
     def test_method_not_allowed(self):
         """It should return 405 for an unsupported HTTP method"""
         response = self.client.put(BASE_URL)
@@ -235,3 +236,30 @@ class TestAccountService(TestCase):
             response.status_code,
             status.HTTP_204_NO_CONTENT
         )
+
+    def test_list_accounts(self):
+        """It should List all Accounts"""
+        # Create five test accounts
+        accounts = self._create_accounts(5)
+
+        # Request all accounts
+        response = self.client.get(BASE_URL)
+
+        # Verify successful response
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        # Verify the number of accounts returned
+        data = response.get_json()
+        self.assertEqual(len(data), len(accounts))
+
+    def test_list_accounts_empty(self):
+        """It should return an empty list when no Accounts exist"""
+        response = self.client.get(BASE_URL)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        data = response.get_json()
+        self.assertEqual(data, [])
