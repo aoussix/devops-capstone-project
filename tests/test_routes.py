@@ -123,4 +123,38 @@ class TestAccountService(TestCase):
         )
         self.assertEqual(response.status_code, status.HTTP_415_UNSUPPORTED_MEDIA_TYPE)
 
-    # ADD YOUR TEST CASES HERE ...
+    def test_read_an_account(self):
+        """It should Read an Account"""
+        # Create an account
+        account = AccountFactory()
+        response = self.client.post(BASE_URL, json=account.serialize())
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+        # Get the generated account ID
+        new_account = response.get_json()
+        account_id = new_account["id"]
+
+        # Read the account using its ID
+        response = self.client.get(f"{BASE_URL}/{account_id}")
+
+        # Verify the HTTP response
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        # Verify the returned account data
+        data = response.get_json()
+        self.assertEqual(data, new_account)
+        
+    def test_account_not_found(self):
+        """It should not Read an Account that does not exist"""
+        response = self.client.get(f"{BASE_URL}/0")
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_404_NOT_FOUND
+        )
+    def test_method_not_allowed(self):
+        """It should return 405 for an unsupported HTTP method"""
+        response = self.client.put(BASE_URL)
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_405_METHOD_NOT_ALLOWED
+        )
