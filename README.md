@@ -1,7 +1,4 @@
 # devops-capstone-project
-# My Project
-
-[![Build Status](https://github.com/aoussix/REPOSITORY/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/REPOSITORY/actions/workflows/ci.yml)
 
 ## Project Description
 
