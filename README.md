@@ -1,5 +1,7 @@
 # devops-capstone-project
 
+![Build Status](https://github.com/aoussix/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 ## Project Description
 
 This repository contains the capstone project for the IBM DevOps and Software Engineering Professional Certificate.
