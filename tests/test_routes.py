@@ -143,7 +143,7 @@ class TestAccountService(TestCase):
         # Verify the returned account data
         data = response.get_json()
         self.assertEqual(data, new_account)
-        
+
     def test_account_not_found(self):
         """It should not Read an Account that does not exist"""
         response = self.client.get(f"{BASE_URL}/0")
@@ -151,7 +151,7 @@ class TestAccountService(TestCase):
             response.status_code,
             status.HTTP_404_NOT_FOUND
         )
-        
+
     def test_method_not_allowed(self):
         """It should return 405 for an unsupported HTTP method"""
         response = self.client.put(BASE_URL)
@@ -226,7 +226,7 @@ class TestAccountService(TestCase):
         self.assertEqual(
             response.status_code,
             status.HTTP_404_NOT_FOUND
-        )        
+        )
 
     def test_delete_account_not_found(self):
         """It should return 204 when deleting an Account that does not exist"""
