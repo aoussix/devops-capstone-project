@@ -22,8 +22,10 @@ BASE_URL = "/accounts"
 HTTPS_ENVIRON = {'wsgi.url_scheme': 'https'}
 
 ######################################################################
-#  T E S T   C A S E S
+# T E S T C A S E S
 ######################################################################
+
+
 class TestAccountService(TestCase):
     """Account Service Tests"""
 
@@ -51,8 +53,7 @@ class TestAccountService(TestCase):
     def tearDown(self):
         """Runs once after each test case"""
         db.session.remove()
-        
-        
+
     def test_security_headers(self):
         """It should return security headers"""
         response = self.client.get(
@@ -69,6 +70,7 @@ class TestAccountService(TestCase):
             response.headers['Referrer-Policy'],
             'strict-origin-when-cross-origin'
         )
+
     def test_cors_headers(self):
         """It should return CORS headers"""
         response = self.client.get(
@@ -79,8 +81,9 @@ class TestAccountService(TestCase):
             response.headers['Access-Control-Allow-Origin'],
             '*'
         )
+
     ######################################################################
-    #  H E L P E R   M E T H O D S
+    # H E L P E R M E T H O D S
     ######################################################################
 
     def _create_accounts(self, count):
@@ -100,7 +103,7 @@ class TestAccountService(TestCase):
         return accounts
 
     ######################################################################
-    #  A C C O U N T   T E S T   C A S E S
+    # A C C O U N T T E S T C A S E S
     ######################################################################
 
     def test_index(self):
